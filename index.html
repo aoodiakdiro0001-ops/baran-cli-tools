@@ -39,6 +39,11 @@
   a.buy { background:var(--accent); color:#fff; text-decoration:none; border-radius:9px;
           padding:8px 13px; font-size:14px; font-weight:600; }
   a.buy:hover { filter:brightness(1.1); }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:-24px 0 32px; }
+  .chip { background:transparent; border:1px solid var(--line); color:var(--ink);
+          border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; }
+  .chip[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
+  #copy-msg { color:var(--green); font-size:13px; }
   h2 { margin:44px 0 14px; font-size:20px; }
   .proof a, footer a { color:var(--accent); }
   .proof li { margin:6px 0; color:var(--muted); }
@@ -56,41 +61,48 @@
 
   <div class="bar">
     <span>Launch offer: <b>LAUNCH25</b> = 25% off</span>
-    <button type="button" onclick="navigator.clipboard.writeText('LAUNCH25').then(() =&gt; { this.textContent = 'Copied'; })">Copy LAUNCH25</button>
+    <button type="button" id="copy-btn">Copy LAUNCH25 (25% off)</button>
+    <span id="copy-msg" role="status" aria-live="polite"></span>
+  </div>
+  <div class="filters" role="group" aria-label="Filter tools">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="agents" aria-pressed="false">AI Agents</button>
+    <button class="chip" data-filter="dev" aria-pressed="false">GitOps &amp; Dev</button>
+    <button class="chip" data-filter="privacy" aria-pressed="false">Privacy &amp; Finance</button>
   </div>
 
   <main class="grid">
-    <article class="card">
+    <article class="card" data-cat="agents">
       <h3>BaranExcalibur AI-Shield</h3>
       <p>LLM firewall and integrity auditor for production agents.</p>
       <div class="row"><span class="price">$249</span><a class="buy" href="https://baranavi.gumroad.com/l/excalibur-ai-shield">Buy</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="dev">
       <h3>Next.js SaaS Starter Kit</h3>
       <p>Auth, payments and Prisma in one starter you can ship.</p>
       <div class="row"><span class="price">$49</span><a class="buy" href="https://baranavi.gumroad.com/l/next-saas">Buy</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="privacy">
       <h3>BankRecBaran</h3>
       <p>Bank reconciliation with a per-row balance check and a client-ready report.</p>
       <div class="row"><span class="price">$39</span><a class="buy" href="https://baranavi.gumroad.com/l/nsksy">Buy</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="privacy">
       <h3>PDFRedactBaran</h3>
       <p>Local PDF redaction that re-reads the file and proves 0 matches remain.</p>
       <div class="row"><span class="price">$35</span><a class="buy" href="https://baranavi.gumroad.com/l/onhngh">Buy</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="dev">
       <h3>n8nGitOpsBaran</h3>
       <p>n8n workflows in Git with a secret scan - the bus factor fix.</p>
       <div class="row"><span class="price">$29</span><a class="buy" href="https://baranavi.gumroad.com/l/aizfcd">Buy</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="dev">
       <h3>VibeAuditBaran</h3>
       <p>Pre-launch audit for AI-built apps: stubs, env gaps, checkout safety.</p>
       <div class="row"><span class="price">$29</span><a class="buy" href="https://baranavi.gumroad.com/l/zvktru">Buy</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-cat="agents">
       <h3>SafeExecBaran</h3>
       <p>Resolves a destructive command's real path before it runs.</p>
       <div class="row"><span class="price">$19</span><a class="buy" href="https://baranavi.gumroad.com/l/ysyyne">Buy</a></div>
@@ -111,5 +123,18 @@
     <a href="https://baranavi.gumroad.com/">baranavi.gumroad.com</a>
   </footer>
 </div>
+<script>
+  const chips = document.querySelectorAll('[data-filter]');
+  const cards = document.querySelectorAll('.card');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const wanted = chip.dataset.filter;
+    chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+    cards.forEach((card) => { card.hidden = wanted !== 'all' && card.dataset.cat !== wanted; });
+  }));
+  document.getElementById('copy-btn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('LAUNCH25'); } catch (error) { /* clipboard blocked */ }
+    document.getElementById('copy-msg').textContent = 'Copied! Apply at checkout';
+  });
+</script>
 </body>
 </html>
