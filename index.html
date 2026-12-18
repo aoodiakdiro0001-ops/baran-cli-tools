@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baran Avisat - Local-First CLI Tools</title>
+<style>
+  :root { --bg:#0b1220; --card:#121c2f; --line:#22304a; --ink:#eef2f8; --muted:#93a4bd;
+          --accent:#5b8cff; --green:#35c48d; --amber:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px 60px; }
+  header { padding:56px 0 24px; }
+  h1 { font-size:clamp(26px,4vw,42px); line-height:1.2; margin:0 0 10px; }
+  .sub { color:var(--muted); font-size:clamp(15px,2vw,18px); margin:0; }
+  .bar { display:flex; flex-wrap:wrap; align-items:center; gap:12px; background:var(--card);
+         border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:24px 0 40px; }
+  .bar b { color:var(--green); letter-spacing:.5px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:9px;
+           padding:9px 14px; font-size:14px; font-weight:600; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px;
+          padding:18px 18px 16px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { color:var(--muted); font-size:14px; margin:0 0 16px; flex:1; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .price { font-weight:700; color:var(--green); }
+  a.buy { background:var(--accent); color:#fff; text-decoration:none; border-radius:9px;
+          padding:8px 13px; font-size:14px; font-weight:600; }
+  a.buy:hover { filter:brightness(1.1); }
+  h2 { margin:44px 0 14px; font-size:20px; }
+  .proof a, footer a { color:var(--accent); }
+  .proof li { margin:6px 0; color:var(--muted); }
+  .note { color:var(--muted); font-size:13px; }
+  footer { margin-top:44px; border-top:1px solid var(--line); padding-top:18px;
+           color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Local-First CLI Tools for AI Agents, GitOps, Privacy &amp; Finance</h1>
+    <p class="sub">One-time licenses. Zero subscriptions. Async email/GitHub support.</p>
+  </header>
+
+  <div class="bar">
+    <span>Launch offer: <b>LAUNCH25</b> = 25% off</span>
+    <button type="button" onclick="navigator.clipboard.writeText('LAUNCH25').then(() =&gt; { this.textContent = 'Copied'; })">Copy LAUNCH25</button>
+  </div>
+
+  <main class="grid">
+    <article class="card">
+      <h3>BaranExcalibur AI-Shield</h3>
+      <p>LLM firewall and integrity auditor for production agents.</p>
+      <div class="row"><span class="price">$249</span><a class="buy" href="https://baranavi.gumroad.com/l/excalibur-ai-shield">Buy</a></div>
+    </article>
+    <article class="card">
+      <h3>Next.js SaaS Starter Kit</h3>
+      <p>Auth, payments and Prisma in one starter you can ship.</p>
+      <div class="row"><span class="price">$49</span><a class="buy" href="https://baranavi.gumroad.com/l/next-saas">Buy</a></div>
+    </article>
+    <article class="card">
+      <h3>BankRecBaran</h3>
+      <p>Bank reconciliation with a per-row balance check and a client-ready report.</p>
+      <div class="row"><span class="price">$39</span><a class="buy" href="https://baranavi.gumroad.com/l/nsksy">Buy</a></div>
+    </article>
+    <article class="card">
+      <h3>PDFRedactBaran</h3>
+      <p>Local PDF redaction that re-reads the file and proves 0 matches remain.</p>
+      <div class="row"><span class="price">$35</span><a class="buy" href="https://baranavi.gumroad.com/l/onhngh">Buy</a></div>
+    </article>
+    <article class="card">
+      <h3>n8nGitOpsBaran</h3>
+      <p>n8n workflows in Git with a secret scan - the bus factor fix.</p>
+      <div class="row"><span class="price">$29</span><a class="buy" href="https://baranavi.gumroad.com/l/aizfcd">Buy</a></div>
+    </article>
+    <article class="card">
+      <h3>VibeAuditBaran</h3>
+      <p>Pre-launch audit for AI-built apps: stubs, env gaps, checkout safety.</p>
+      <div class="row"><span class="price">$29</span><a class="buy" href="https://baranavi.gumroad.com/l/zvktru">Buy</a></div>
+    </article>
+    <article class="card">
+      <h3>SafeExecBaran</h3>
+      <p>Resolves a destructive command's real path before it runs.</p>
+      <div class="row"><span class="price">$19</span><a class="buy" href="https://baranavi.gumroad.com/l/ysyyne">Buy</a></div>
+    </article>
+  </main>
+
+  <h2>Open-Source Proof</h2>
+  <ul class="proof">
+    <li><a href="https://github.com/paraloom-labs/paraloom-wallet/pull/346">paraloom-wallet #346</a> - swap output accounting: a submitted signature is not a completed swap.</li>
+    <li><a href="https://github.com/paraloom-labs/paraloom-wallet/pull/347">paraloom-wallet #347</a> - one re-shield recovery at a time across contexts.</li>
+    <li><a href="https://github.com/paraloom-labs/paraloom-wallet/pull/348">paraloom-wallet #348</a> - one re-shield resolution shared by the approval screen and the background.</li>
+  </ul>
+  <p class="note">Open pull requests - not merged until the repository says so.</p>
+
+  <footer>
+    <a href="mailto:baranavisat@gmail.com">baranavisat@gmail.com</a>
+    <a href="https://github.com/aoodiakdiro0001-ops">github.com/aoodiakdiro0001-ops</a>
+    <a href="https://baranavi.gumroad.com/">baranavi.gumroad.com</a>
+  </footer>
+</div>
+</body>
+</html>
